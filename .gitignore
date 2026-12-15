@@ -1,0 +1,7 @@
+build/
+*.o
+morph
+test_morph
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,50 @@
+$ make test
+47 checks, 0 failure(s)
+ALL TESTS PASSED
+
+$ ./build/morph demo build/demo_out
+image-morphology-lab demo (160x120 synthetic scene)
+foreground pixels (noisy):        3681
+components before opening (8-conn): 64
+components after opening 3x3:       4
+foreground pixels after opening:  3613
+isolated salt pixels (hit-or-miss): 60
+top-hat pixels (removed by opening): 68
+ring hole pixels before closing:  45
+ring hole pixels after closing 9x9: 0
+black-hat pixels (filled by closing): 45
+skeleton pixels (Zhang-Suen):     182
+Otsu threshold (grayscale twin):  40
+components after Otsu threshold:  64
+components after opening, by area:
+  #1 area=793 bbox=(67,13)-(97,43) centroid=(82.0,28.0)
+  #2 area=1008 bbox=(12,14)-(47,41) centroid=(29.5,27.5)
+  #3 area=852 bbox=(112,14)-(144,46) centroid=(128.0,30.0)
+  #4 area=960 bbox=(20,78)-(139,85) centroid=(79.5,81.5)
+panels written to build/demo_out/
+
+$ ./build/morph components examples/sample.pgm
+examples/sample.pgm: 20x14, 7 component(s), 8-connectivity
+label  area     bbox                   centroid
+1      16       (1,1)-(4,4)            (2.5, 2.5)
+2      72       (7,1)-(15,9)           (11.0, 5.0)
+3      1        (18,1)-(18,1)          (18.0, 1.0)
+4      1        (0,6)-(0,6)            (0.0, 6.0)
+5      1        (5,7)-(5,7)            (5.0, 7.0)
+6      1        (18,9)-(18,9)          (18.0, 9.0)
+7      54       (1,11)-(18,13)         (9.5, 12.0)
+
+$ ./build/morph open examples/sample.pgm build/examples_out/opened.pgm --se square --size 3
+open (square 3x3) examples/sample.pgm -> build/examples_out/opened.pgm
+$ ./build/morph components build/examples_out/opened.pgm
+build/examples_out/opened.pgm: 20x14, 3 component(s), 8-connectivity
+label  area     bbox                   centroid
+1      16       (1,1)-(4,4)            (2.5, 2.5)
+2      72       (7,1)-(15,9)           (11.0, 5.0)
+3      54       (1,11)-(18,13)         (9.5, 12.0)
+
+$ ./build/morph otsu build/demo_out/gray.pgm
+Otsu threshold for build/demo_out/gray.pgm: 40
+
+$ ./build/morph hitmiss examples/sample.pgm build/examples_out/isolated.pgm
+hitmiss examples/sample.pgm -> build/examples_out/isolated.pgm (4 foreground pixels)
